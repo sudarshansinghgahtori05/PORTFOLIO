@@ -1,0 +1,286 @@
+@import "tailwindcss";
+
+@theme {
+  --font-hero: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 84px;
+    font-family: var(--font-sans);
+    background-color: #0A0705;
+    color: #F2E8DA;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+/* ==================== ORIGINAL HERO COMPOSITION ==================== */
+.hero-stage-section {
+  position: relative;
+  min-height: calc(100svh - 64px);
+  min-height: max(760px, calc(100svh - 64px));
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 58% 67% at 50% 32%, #4a2514 0%, #2a150b 34%, #150b06 66%, #0a0604 100%),
+    #0a0604;
+}
+
+.hero-halo {
+  position: absolute;
+  left: 50%;
+  top: 36%;
+  width: min(92vw, 1020px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(208, 117, 58, 0.34), rgba(108, 51, 23, 0.16) 42%, transparent 68%);
+  filter: blur(34px);
+  animation: haloBreathe 12s ease-in-out infinite alternate;
+}
+
+.hero-glow {
+  position: absolute;
+  left: 50%;
+  bottom: -20%;
+  width: 70vw;
+  height: 44vh;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse, rgba(196, 104, 49, 0.18), transparent 65%);
+  filter: blur(40px);
+}
+
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 85% at 50% 44%, transparent 44%, rgba(0, 0, 0, 0.52) 100%);
+}
+
+.hero-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  opacity: 0.055;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  min-height: max(760px, calc(100svh - 64px));
+}
+
+.hero-backdrop-name {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  z-index: 1;
+  width: 100vw;
+  margin: 0;
+  transform: translateX(-50%);
+  text-align: center;
+  white-space: nowrap;
+  font-family: var(--font-hero);
+  font-size: clamp(78px, 8.7vw, 164px);
+  font-weight: 900;
+  font-stretch: 112.5%;
+  line-height: 0.82;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+  color: rgba(203, 171, 146, 0.27);
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-portrait-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 2;
+  width: clamp(410px, 40.5vw, 590px);
+  transform: translateX(-50%);
+}
+
+.hero-portrait-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  filter: saturate(0.96) contrast(1.025) brightness(0.965) drop-shadow(0 35px 70px rgba(0, 0, 0, 0.55));
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 99.5%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 99.5%);
+}
+
+.portrait-halo {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 14%;
+  width: 96%;
+  height: 58%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(217, 140, 82, 0.24), transparent 68%);
+  filter: blur(38px);
+}
+
+.hero-floats {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 1;
+  width: min(100%, 1700px);
+  height: 100%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.hero-float {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  transform: translate3d(calc(var(--mx, 0px) * var(--d, 1)), calc(var(--my, 0px) * var(--d, 1)), 0);
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: transform;
+}
+
+.hero-float img {
+  display: block;
+  width: auto;
+  height: calc(var(--h) * var(--fs, 1));
+  max-width: none;
+  filter: saturate(0.95) drop-shadow(0 14px 26px rgba(0, 0, 0, 0.55));
+  transform-origin: 50% 50%;
+  animation: floatBob var(--dur, 10s) ease-in-out var(--delay, 0s) infinite alternate;
+  will-change: transform;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.cta-glow {
+  position: absolute;
+  right: -70px;
+  top: -64px;
+  width: 320px;
+  height: 210px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(231, 154, 85, 0.46), transparent 66%);
+  filter: blur(36px);
+  pointer-events: none;
+}
+
+@keyframes haloBreathe {
+  from {
+    opacity: 0.8;
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+}
+
+@keyframes floatBob {
+  from {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+  to {
+    transform: translateY(-9px) rotate(calc(var(--r, 0deg) + 2deg));
+  }
+}
+
+@media (max-width: 1200px) {
+  .hero-floats {
+    --fs: 0.84;
+  }
+  .hero-float--minor {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-stage-section {
+    min-height: auto;
+  }
+  .hero-inner {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding-top: 28px;
+  }
+  .hero-floats {
+    display: none;
+  }
+  .hero-backdrop-name {
+    top: 12px;
+    width: 100vw;
+    white-space: normal;
+    font-size: clamp(44px, 13vw, 88px);
+    line-height: 0.84;
+  }
+  .hero-backdrop-name span {
+    display: block;
+  }
+  .hero-portrait-wrap {
+    width: min(88vw, 420px);
+  }
+  .hero-portrait-img {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 66%, transparent 95%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 66%, transparent 95%);
+  }
+  .cta-glow {
+    right: auto;
+    left: -60px;
+    top: -50px;
+    opacity: 0.65;
+  }
+}
+
+/* ==================== MARQUEE ==================== */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-halo,
+  .hero-float img,
+  .marquee-track {
+    animation: none;
+  }
+  .hero-float {
+    transition: none;
+  }
+  .hero-float img {
+    transform: rotate(var(--r, 0deg));
+  }
+}
